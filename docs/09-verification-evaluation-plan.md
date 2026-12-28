@@ -27,7 +27,7 @@ The aim has two parts, and each needs its own evidence: (1) the system works as 
 | Security | Auth tests, upload negative tests, prompt-injection red-team set, dependency and container scans | Pytest, Trivy, pip-audit, npm audit, gitleaks, OWASP ZAP | No high/critical findings; NFR-SEC-04 passes |
 | Acceptance | Each Must acceptance criterion mapped to a test ID or demo step | Traceability table | 100 % of Must |
 
-All tests run in GitHub Actions on every pull request; merging requires a green pipeline.
+**Planned CI policy.** Run automated checks on pull requests and require passing checks before merge. No workflow or test run is present in the reviewed snapshot. The [test directory](../tests/) is the intended location for the verification matrix and manual demo script.
 
 ## 9.3 Evaluation Dataset
 
@@ -69,6 +69,8 @@ Models: three local open-weight families – Qwen3, Gemma and Mistral – in dif
 | Duplicate rate | % of cases with embedding similarity above a threshold to another case of the same requirement | ≤ 10 % | FR-07 |
 | Invalid reference rate | % of cases citing non-existent requirement IDs (after the verifier) | 0 % | FR-06 |
 | Time to accepted suite | Minutes to produce an accepted suite for 10 requirements (user study) | < B0 | Section 9.8 |
+
+**Proposed interpretation for review before the first run.** Keep the evaluation measure separate from FR-09. The UI counts a requirement with a pending or accepted case. For the evaluation, define “judged valid” as a reviewer-accepted case (NFR-AIQ-02) and record the definition in the run configuration. With two requirements, one accepted case and one pending case on different IDs, the UI shows 100% and accepted coverage is 50%. Count distinct requirement IDs in both metrics.
 
 *Table 9.5 – Secondary metrics (reported, no target)*
 
@@ -118,7 +120,9 @@ Models: three local open-weight families – Qwen3, Gemma and Mistral – in dif
 
 ## 9.9 Evaluation Timeline
 
-*Table 9.7 – Evaluation timeline*
+*Table 9.7 – Original evaluation timeline*
+
+**28 December checkpoint.** No dataset, gold cases or benchmark runs are present in Git. Preserve the original targets below. For the 20 January checkpoint, first compare B1 and P1 on the same model, inputs and three seeds, recording the conditions in §9.6. Report this as a pilot. It cannot establish P3 superiority or complete the planned three-model round.
 
 | When | What |
 |---|---|
