@@ -1,14 +1,14 @@
 # 7. Architecture and Diagrams
 
-The architecture is described by three diagrams: system context, use cases and components (draft). Editable PlantUML sources are stored in the repository (diagrams/src), exports in diagrams/export. Component numbers match the module matrix in Section 10.1.
+The architecture is described by three diagrams: system context, use cases and components (draft). Editable PlantUML sources are stored in the repository (diagrams/src), exports in diagrams/export. Table 7.2 lists the numbered components. [Section 10.1](10-project-management.md#101-allocation-of-responsibilities) lists the people responsible.
 
 ## 7.1 High-Level Component Ownership
 
-The system is organised into three principal layers with clear ownership:
+The proposed architecture has three layers. The owner labels match Figure 7.3.
 
-**1. Web UI (Next.js): Kaisar Yessenov** — upload screens, real-time progress, review tables, coverage matrix.
+**1. Web UI (Next.js).** Kaisar Yessenov owns upload screens, real-time progress, review tables, the coverage matrix and export controls.
 
-**2. Backend API gateway and database (FastAPI + PostgreSQL): Sultan Muratbek** — authentication, document handling, job orchestration, export, metrics.
+**2. Backend API and database (FastAPI + PostgreSQL).** Sultan Muratbek owns authentication, document handling, job orchestration, authorisation, audit storage, metrics and export. [P-06](06-requirements-specification.md) proposes transferring the export endpoints and format adapters to Kaisar. Component 10 stays in FastAPI under either assignment.
 
 **3. AI pipeline worker and LLM runtime (vLLM / Ollama): Nuraly Abat** — requirement quality assessment, RAG, schema-constrained generation, evaluation harness.
 
@@ -55,10 +55,10 @@ The system has three human actors and three external systems. The local LLM serv
 | 1 | Web UI (Next.js) | Upload, generation, review, traceability and export screens | FR-02…FR-10, NFR-USAB, NFR-LANG-02 | — |
 | 2 | Reverse proxy (Caddy) | TLS termination, single entry point | NFR-SEC-01, NFR-OPS-01 | — |
 | 3 | Auth & Users | Registration, login, sessions, roles | FR-01, NFR-SEC-01/02 | users |
-| 4 | Documents & Parser | Upload validation, text extraction (PDF/DOCX/MD) | FR-02, NFR-SEC-03 | documents |
+| 4 | Documents & Parser | Upload validation, text extraction (PDF/DOCX/MD/TXT) | FR-02, NFR-SEC-03 | documents |
 | 5 | Requirements & Quality gate | Segmentation, stable IDs, ISO 29148 flags | FR-03, FR-04 | requirements, embeddings |
-| 6 | Generation API & Jobs | Create / cancel jobs, stream progress (SSE) | FR-05, NFR-PERF-02, NFR-REL-01 | jobs |
-| 7 | AI pipeline (worker) | Retrieve context → generate (JSON schema) → validate → verify → save in one transaction | FR-05…FR-07, FR-12, NFR-AIQ, NFR-SEC-04 | test_cases, links |
+| 6 | Generation API & Jobs | Create and cancel jobs, stream progress (SSE), recover expired leases | FR-05, NFR-PERF-02, NFR-REL-01 | generation_jobs |
+| 7 | AI pipeline (worker) | Claim and renew a lease, retrieve context, generate, validate, verify and commit results atomically | FR-05…FR-07, FR-12, NFR-AIQ, NFR-SEC-04, NFR-REL-01/02 | test_cases, test_case_requirements |
 | 8 | LLMProvider interface | Runtime-agnostic calls to Ollama / vLLM | NFR-MAINT-02 | — |
 | 9 | Review & Audit | Accept / edit / reject / regenerate; audit log | FR-08, NFR-SEC-05 | review status, audit_log |
 | 10 | Export | CSV, XLSX, Gherkin, JSON (+ tool formats) | FR-10, FR-11 | — |
@@ -72,7 +72,7 @@ The system has three human actors and three external systems. The local LLM serv
 
 **2. Start.** The QA engineer selects requirements and techniques; the Generation API creates a job (202 Accepted) and the UI subscribes to the SSE progress stream.
 
-**3. Generate.** The worker claims the job, builds the prompt (requirement text as data, few-shot examples, retrieved context), receives JSON from the LLM, validates it against the schema (≤ 2 repair retries), checks requirement IDs and duplicates, and commits cases and links in one transaction.
+**3. Generate.** The worker obtains a [renewable lease](adr/0004-job-processing.md) in a short transaction, builds the prompt (requirement text as data, few-shot examples, retrieved context), receives JSON from the LLM, validates it against the schema (≤ 2 repair retries), checks requirement IDs and duplicates, and verifies the live claim before committing cases, links and job status in one transaction.
 
 **4. Review and export.** The QA engineer reviews the cases; decisions are logged; the coverage view updates; accepted cases are exported.
 
@@ -83,6 +83,6 @@ users 1–* projects 1–* documents 1–* requirements *–* test_cases (throug
 Editable sources: [`diagrams/src/`](../diagrams/src/) (PlantUML). Re-export after every change:
 
 ```bash
-java -jar plantuml.jar -tsvg -o ../export diagrams/src/*.puml
-java -jar plantuml.jar -tpng -o ../export diagrams/src/*.puml
+java -jar plantuml.jar -charset UTF-8 -tsvg -o ../export diagrams/src/*.puml
+java -jar plantuml.jar -charset UTF-8 -tpng -o ../export diagrams/src/*.puml
 ```
