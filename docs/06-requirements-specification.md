@@ -2,6 +2,8 @@
 
 Every requirement has a priority, acceptance criterion, source and owner. M means Must (MVP, January 2027), S means Should (March 2027) and C means Could. Sources include [hypotheses in Table 2.2](02-relevance-evidence/README.md#23-hypotheses-and-current-status) (H), literature (L), standards (S) and existing systems (E). A hypothesis describes the motivation for a requirement and may still need evidence.
 
+The [verification matrix](../tests/traceability.md) maps each requirement to a component and a planned check. Use its evidence column to find the implementation, executable test and recorded outcome when available.
+
 **Draft clarifications.** The format-specific checks for FR-10, configurable login limit for NFR-SEC-01 and reporting rule for NFR-LANG-01 need review before adoption.
 
 **P-06 awaits Kaisar's review.** Sultan currently owns FR-10 and FR-11. The proposal transfers export endpoints and format adapters to Kaisar, who would also coordinate the NFR-MAINT-01 test gates. Sultan retains shared authorisation, persistence and audit infrastructure. Each contributor supplies tests for their own changes. Record the decision in Notion after review.
