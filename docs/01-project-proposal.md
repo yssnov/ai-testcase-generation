@@ -6,11 +6,13 @@
 | Type | Diploma project (group, 3 students), educational programme Software Engineering |
 | Team | Nuraly Abat (Role A), Sultan Muratbek (Role B), Kaisar Yessenov (Role C) |
 | Supervisor | Almas Ospanov, Senior Lecturer, School of Software Engineering |
-| Repository | https://github.com/yssnov/ai-testcase-generator · Notion task board: `<board URL>` |
+| Repository | [GitHub](https://github.com/yssnov/ai-testcase-generation) · [Notion task board](https://app.notion.com/p/3fe7cd9b361e801fa81cf78258ea88b9?v=f33259171f464d609c45bbcfd45932df) |
 
 ## 1.1 Problem statement
 
-Test cases are usually written by hand from requirements documents. This is slow, depends on the tester's experience, and requirements are often left without tests, which is discovered late, when fixing is expensive [ASSUMPTION — to be checked in interviews, see 02]. General-purpose cloud LLMs can draft test cases from requirements: recent studies report that most generated cases are judged valid or helpful, but correctness still requires human review [VERIFIED — L7, L9, L10 in the literature review]. Many organisations (banks, public sector, companies with confidential projects) are not allowed to send requirement documents to external AI services [ASSUMPTION — to be checked in interviews]. A local, self-hosted open-weight model avoids this barrier, but its quality, structure, speed and cost for this task are not well measured, especially for Russian- and Kazakh-language requirements [ASSUMPTION — partially supported by the literature gap noted in 03].
+In their answers to Q3, [P1](02-relevance-evidence/notes/P1.md), [P2](02-relevance-evidence/notes/P2.md) and [P3](02-relevance-evidence/notes/P3.md) all described missed scenarios or late discoveries. Only P3 singled out writing test cases as the most annoying task in Q1. The project therefore focuses on helping reviewers find gaps, inspect generated cases against the source and retain a record of their decisions. The time saved is an outcome to measure against manual work (B0).
+
+Two participants reported restrictions on sharing confidential documents with external models. The third used cloud tools with exclusions for sensitive data. Running a model locally addresses the first setting. Its usefulness still depends on measured coverage, correctness, latency and the cost of review [L7, L9, L10].
 
 ## 1.2 Target users
 
@@ -48,7 +50,7 @@ To develop and evaluate a web-based system that automatically generates traceabl
 | In scope (Must, by end of January 2027) | Should (by March) | Won't (this project) |
 |---|---|---|
 | Auth with roles; projects; requirement quality gate (ISO/IEC/IEEE 29148 checks) before generation | — | Executable test script generation |
-| Upload PDF/DOCX/MD; requirement extraction with IDs | RAG context from project documents | Test execution |
+| Upload PDF/DOCX/MD/TXT; requirement extraction with IDs | RAG context from project documents | Test execution |
 | Generation with a local LLM, JSON-schema validated | Verifier step (dedupe, grounding) | Billing, SSO, mobile apps |
 | Review workspace: accept / edit / reject / regenerate | EN/RU/KK user interface | Multi-tenant SaaS |
 | Traceability matrix and coverage | Evaluation dashboard | |
@@ -64,5 +66,5 @@ To develop and evaluate a web-based system that automatically generates traceabl
 ## 1.8 Constraints and assumptions
 
 - Budget for infrastructure: up to USD 50 for the whole project.
-- Inference requires a GPU (≥12 GB VRAM) owned by the team or provided by the university [ASSUMPTION — confirm by 31 October].
-- Only public or synthetic requirements documents are used; no personal or confidential data.
+- [C-05 at the DIP-39 baseline](https://github.com/yssnov/ai-testcase-generation/blob/92b4318b53a279fe2ae3262acaf484cdf93209a3/docs/06-requirements-specification.md#L78) requires a GPU with at least 12 GB of VRAM for all inference. DIP-40 proposes limiting this requirement to the reference benchmark. Until that change is approved, a demo on a smaller GPU is exploratory and does not satisfy C-05. The 31 October confirmation deadline passed without a hardware record in Git. See [D-01](10-project-management.md#105-dependencies).
+- Use public, synthetic or explicitly permitted requirements (C-03). Exclude personal and confidential data. Keep interview transcripts outside the repository.

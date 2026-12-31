@@ -27,7 +27,7 @@ The aim has two parts, and each needs its own evidence: (1) the system works as 
 | Security | Auth tests, upload negative tests, prompt-injection red-team set, dependency and container scans | Pytest, Trivy, pip-audit, npm audit, gitleaks, OWASP ZAP | No high/critical findings; NFR-SEC-04 passes |
 | Acceptance | Each Must acceptance criterion mapped to a test ID or demo step | Traceability table | 100 % of Must |
 
-All tests run in GitHub Actions on every pull request; merging requires a green pipeline.
+**Planned CI policy.** Run automated checks on pull requests and require passing checks before merge. No workflow or test run is present in the reviewed snapshot. The [test directory](../tests/) is the intended location for the verification matrix and manual demo script.
 
 ## 9.3 Evaluation Dataset
 
@@ -70,6 +70,8 @@ Models: three local open-weight families – Qwen3, Gemma and Mistral – in dif
 | Invalid reference rate | % of cases citing non-existent requirement IDs (after the verifier) | 0 % | FR-06 |
 | Time to accepted suite | Minutes to produce an accepted suite for 10 requirements (user study) | < B0 | Section 9.8 |
 
+**Proposed interpretation for review before the first run.** Keep the evaluation measure separate from FR-09. The UI counts a requirement with a pending or accepted case. For the evaluation, define “judged valid” as a reviewer-accepted case (NFR-AIQ-02) and record the definition in the run configuration. With two requirements, one accepted case and one pending case on different IDs, the UI shows 100% and accepted coverage is 50%. Count distinct requirement IDs in both metrics.
+
 *Table 9.5 – Secondary metrics (reported, no target)*
 
 | Metric | Definition | Why secondary |
@@ -80,6 +82,17 @@ Models: three local open-weight families – Qwen3, Gemma and Mistral – in dif
 | Quality rubric | 1–5 ratings of relevance, correctness, coherence, feasibility (≥ 2 raters) | Method of L7; costly, used on a sample |
 | Latency and throughput | Time to first token, batch time p50/p95, tokens/s at 1/5/10 parallel jobs, VRAM; Ollama vs vLLM | Engineering metric (NFR-PERF-03) |
 | Cost | Cost per 1 000 cases: local GPU (amortised + electricity) vs cloud API list price | Supports the on-premise argument |
+
+### B1 and P1 pilot scoring (proposed before the first run)
+
+Run both configurations on one requirement per call using the same inputs, model revision, decoding settings and three paired seeds. Save the first response to every call, including empty responses. B1 and P1 differ in both examples and formatting constraints, so this comparison cannot isolate the effect of either change.
+
+1. **Identify cases.** Count each explicitly separated test scenario once, whether it appears as a JSON object, a numbered case or a prose block. Treat a single unlabelled scenario as one case. Steps within a scenario stay together. An empty response or commentary with no test scenario yields zero cases.
+2. **Review content.** Copy each case verbatim into the same review form, leaving missing fields blank. Shuffle the forms and hide configuration labels. Show the source requirement from the run log. Record missing or invalid model references separately and never fill them in. Accept a case if its steps and expected result test the source requirement as written or after wording edits alone. Reject cases that need new steps, conditions or expected results.
+3. **Score the first responses.** For each configuration and seed, divide the number of distinct requirements with an accepted case by all assigned requirements for coverage. For acceptance, divide accepted cases by all identified cases, including rejections. Report zero-case responses separately. They leave the requirement uncovered and add no cases to the acceptance denominator. If there are no cases for a seed, report acceptance as N/A. Show all three seed results and the mean of each metric with the number of defined seeds.
+4. **Check schema separately.** Validate each raw first response against the same schema without converting free text. For P1, allow at most two retries after failed validation using the original input and validation errors. Stop at the first valid response and report the cumulative success rate for NFR-AIQ-01 separately. B1 has no schema constraint or retries. Retry outputs never replace first responses in content scoring.
+
+For example, if one requirement yields three free-text cases (two accepted) and a second yields an empty response, coverage is 1/2 and acceptance is 2/3. Neither raw response passes JSON validation.
 
 ## 9.6 Measurement Conditions and Analysis
 
@@ -118,7 +131,9 @@ Models: three local open-weight families – Qwen3, Gemma and Mistral – in dif
 
 ## 9.9 Evaluation Timeline
 
-*Table 9.7 – Evaluation timeline*
+*Table 9.7 – Original evaluation timeline*
+
+**28 December checkpoint.** No dataset, gold cases or benchmark runs are present in Git. Preserve the original targets below. For the 20 January checkpoint, first compare B1 and P1 on the same model, inputs and three seeds, recording the conditions in §9.6. Report this as a pilot. It cannot establish P3 superiority or complete the planned three-model round.
 
 | When | What |
 |---|---|
