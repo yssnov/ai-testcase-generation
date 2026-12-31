@@ -33,7 +33,9 @@ R = responsible (does the work), A = accountable (approves), C = consulted (revi
 
 Planned reviewer rotation (reviewer → author) is Nuraly → Kaisar, Sultan → Nuraly, Kaisar → Sultan. Reviewers should record what they checked and any changes requested.
 
-Proposed code ownership for the next milestone follows [Section 6](06-requirements-specification.md). Nuraly owns generation and evaluation. Sultan owns import, data, jobs, authorisation and operations. Kaisar owns review UI, export formats and endpoints, coverage UI and QA coordination. Confirm P-06 on the board.
+**Ownership at the DIP-39 baseline.** Nuraly owns generation and evaluation. Sultan owns import, data, jobs, authorisation and operations. Kaisar owns the review and coverage interfaces. [Section 6 at this baseline](https://github.com/yssnov/ai-testcase-generation/blob/92b4318b53a279fe2ae3262acaf484cdf93209a3/docs/06-requirements-specification.md#L32-L33) assigns both export requirements (FR-10 and FR-11) to Sultan.
+
+**Proposed change for P-06.** Transfer export formats and endpoints to Kaisar and assign him QA coordination, including the NFR-MAINT-01 test gates. Record the team's agreement on the board and update [Section 6](06-requirements-specification.md) in DIP-40 before treating the transfer as confirmed.
 
 ## 10.2 Contribution record through 28 December 2026
 

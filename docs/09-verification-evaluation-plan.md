@@ -83,6 +83,17 @@ Models: three local open-weight families – Qwen3, Gemma and Mistral – in dif
 | Latency and throughput | Time to first token, batch time p50/p95, tokens/s at 1/5/10 parallel jobs, VRAM; Ollama vs vLLM | Engineering metric (NFR-PERF-03) |
 | Cost | Cost per 1 000 cases: local GPU (amortised + electricity) vs cloud API list price | Supports the on-premise argument |
 
+### B1 and P1 pilot scoring (proposed before the first run)
+
+Run both configurations on one requirement per call using the same inputs, model revision, decoding settings and three paired seeds. Save the first response to every call, including empty responses. B1 and P1 differ in both examples and formatting constraints, so this comparison cannot isolate the effect of either change.
+
+1. **Identify cases.** Count each explicitly separated test scenario once, whether it appears as a JSON object, a numbered case or a prose block. Treat a single unlabelled scenario as one case. Steps within a scenario stay together. An empty response or commentary with no test scenario yields zero cases.
+2. **Review content.** Copy each case verbatim into the same review form, leaving missing fields blank. Shuffle the forms and hide configuration labels. Show the source requirement from the run log. Record missing or invalid model references separately and never fill them in. Accept a case if its steps and expected result test the source requirement as written or after wording edits alone. Reject cases that need new steps, conditions or expected results.
+3. **Score the first responses.** For each configuration and seed, divide the number of distinct requirements with an accepted case by all assigned requirements for coverage. For acceptance, divide accepted cases by all identified cases, including rejections. Report zero-case responses separately. They leave the requirement uncovered and add no cases to the acceptance denominator. If there are no cases for a seed, report acceptance as N/A. Show all three seed results and the mean of each metric with the number of defined seeds.
+4. **Check schema separately.** Validate each raw first response against the same schema without converting free text. For P1, allow at most two retries after failed validation using the original input and validation errors. Stop at the first valid response and report the cumulative success rate for NFR-AIQ-01 separately. B1 has no schema constraint or retries. Retry outputs never replace first responses in content scoring.
+
+For example, if one requirement yields three free-text cases (two accepted) and a second yields an empty response, coverage is 1/2 and acceptance is 2/3. Neither raw response passes JSON validation.
+
 ## 9.6 Measurement Conditions and Analysis
 
 **1. Recorded for every run:** GPU model and VRAM, driver, runtime and version, model name and exact revision, quantisation, context length, temperature (0–0.3), seed, prompt version (Git commit).

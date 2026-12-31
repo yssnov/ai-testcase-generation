@@ -10,7 +10,7 @@
 
 ## 1.1 Problem statement
 
-All three [interviewees](02-relevance-evidence/README.md) described missed scenarios or late discoveries. Only one singled out writing test cases as a leading source of frustration. The project therefore focuses on helping reviewers find gaps, inspect generated cases against the source and retain a record of their decisions. The time saved is an outcome to measure against manual work (B0).
+In their answers to Q3, [P1](02-relevance-evidence/notes/P1.md), [P2](02-relevance-evidence/notes/P2.md) and [P3](02-relevance-evidence/notes/P3.md) all described missed scenarios or late discoveries. Only P3 singled out writing test cases as the most annoying task in Q1. The project therefore focuses on helping reviewers find gaps, inspect generated cases against the source and retain a record of their decisions. The time saved is an outcome to measure against manual work (B0).
 
 Two participants reported restrictions on sharing confidential documents with external models. The third used cloud tools with exclusions for sensitive data. Running a model locally addresses the first setting. Its usefulness still depends on measured coverage, correctness, latency and the cost of review [L7, L9, L10].
 
@@ -66,5 +66,5 @@ To develop and evaluate a web-based system that automatically generates traceabl
 ## 1.8 Constraints and assumptions
 
 - Budget for infrastructure: up to USD 50 for the whole project.
-- The reference benchmark assumes a GPU with ≥12 GB VRAM (C-05). The 31 October confirmation deadline passed without a hardware record in Git. See [D-01](10-project-management.md#105-dependencies).
+- [C-05 at the DIP-39 baseline](https://github.com/yssnov/ai-testcase-generation/blob/92b4318b53a279fe2ae3262acaf484cdf93209a3/docs/06-requirements-specification.md#L78) requires a GPU with at least 12 GB of VRAM for all inference. DIP-40 proposes limiting this requirement to the reference benchmark. Until that change is approved, a demo on a smaller GPU is exploratory and does not satisfy C-05. The 31 October confirmation deadline passed without a hardware record in Git. See [D-01](10-project-management.md#105-dependencies).
 - Use public, synthetic or explicitly permitted requirements (C-03). Exclude personal and confidential data. Keep interview transcripts outside the repository.
