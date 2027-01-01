@@ -1,6 +1,6 @@
 # 2. Evidence of Relevance
 
-Requirement for pre-defense 1: 3–5 discussions with representatives of potential users, with verified findings clearly separated from assumptions. Status on the report date: interviews are scheduled; the hypotheses below are still assumptions unless supported by literature. Results will be added to Sections 2.4–2.5 and to the repository (docs/02-relevance-evidence) after the interviews, target date 22 October 2026.
+Three interviews were completed on 22 October 2026. This synthesis uses the anonymised records merged in PRs #17–#19 and dated in [#22](https://github.com/yssnov/ai-testcase-generation/pull/22). Two further interviews remain planned. The sample includes one AI product lead and two QA engineers. It cannot establish how common a problem is across the industry.
 
 ## 2.1 Interview Plan
 
@@ -8,11 +8,11 @@ Requirement for pre-defense 1: 3–5 discussions with representatives of potenti
 
 | # | Interviewee profile | Why this profile | Interviewer | Date | Status |
 |---|---|---|---|---|---|
-| P1 | QA engineer / test analyst, 2+ years | Primary user: writes test cases from requirements | Nuraly Abat | __.10.2026 | Planned |
-| P2 | QA engineer / test analyst | Second primary user, different company or domain | Sultan Muratbek | __.10.2026 | Planned |
-| P3 | QA lead or test manager | Owns coverage, traceability and tool choice | Kaisar Yessenov | __.10.2026 | Planned |
-| P4 | Business / system analyst | Writes the requirements; judges quality flags | Kaisar Yessenov | __.10.2026 | Planned |
-| P5 | Developer or lead in an organisation with a restricted AI policy (bank, public sector, telecom) | Checks the data-restriction hypothesis (H3) | Sultan Muratbek | __.10.2026 | Planned |
+| [P1](notes/P1.md) | AI product lead, quasi-public IT | Restricted data and late discoveries | Kaisar Yessenov | 22 Oct 2026 | Completed |
+| [P2](notes/P2.md) | QA engineer, telecom | Test maintenance and changing requirements | Nuraly Abat | 22 Oct 2026 | Completed |
+| [P3](notes/P3.md) | QA engineer, e-commerce context inferred from responses | Coverage and manual test design | Sultan Muratbek | 22 Oct 2026 | Completed |
+| P4 | Business / system analyst | Writes the requirements; judges quality flags | Kaisar Yessenov | Unscheduled | Planned |
+| P5 | Developer or lead in an organisation with a restricted AI policy (bank, public sector, telecom) | Checks the data-restriction hypothesis (H3) | Sultan Muratbek | Unscheduled | Planned |
 
 ## 2.2 Method
 
@@ -28,33 +28,38 @@ Requirement for pre-defense 1: 3–5 discussions with representatives of potenti
 
 ## 2.3 Hypotheses and Current Status
 
-Status values: VERIFIED – supported by at least 3 of 5 interviews or by data; PARTIAL – supported by literature or by fewer interviews; REFUTED – contradicted (the affected requirement must be changed); ASSUMPTION – not yet checked.
+The original threshold for VERIFIED is support from at least three interviews or independent data. The table preserves the coding in each note. **Yes** means support, **Part** means partial support, **No** means contrary evidence, and **—** means no data. A contradiction is retained even when another participant supports a claim.
 
-*Table 2.2 – Hypotheses, evidence and affected requirements*
+*Table 2.2 – Evidence by interview*
 
-| ID | Hypothesis (assumption) | Questions | Evidence so far | Status | Requirements affected |
+| ID | Hypothesis | [P1](notes/P1.md) | [P2](notes/P2.md) | [P3](notes/P3.md) | Assessment |
 |---|---|---|---|---|---|
-| H1 | Writing test cases from requirements takes a significant share of QA time (industry estimate 30–40 %) | Q1, Q2 | Industry estimate only; no data for our target teams | ASSUMPTION | FR-05, NFR-PERF-03 |
-| H2 | Requirements are often left without test cases; gaps are found late | Q3 | Not yet collected | ASSUMPTION | FR-09 (traceability, coverage) |
-| H3 | Regulated organisations restrict sending requirement documents to external AI services | Q4 | Not yet collected; cloud-only status of tools E2, E3 confirmed (Section 4) | ASSUMPTION | Constraint C-01, NFR-PRIV-01 |
-| H4 | Vague or incomplete requirements reduce the quality of generated tests | Q3 | Literature: effectiveness drops for vague requirements [L12]; low-quality requirements are a known obstacle [L6, L27] | PARTIAL | FR-04 (quality gate) |
-| H5 | Users accept AI drafts only with a review step and a visible link to the requirement | Q4 (indirect) | Literature: correctness rated lower than coherence [L7]; all commercial tools keep a review step (Section 4) | PARTIAL | FR-06, FR-08 |
-| H6 | Required export formats are spreadsheets (CSV/XLSX) and test-management tools (Jira/Xray, TestRail, Qase) | Q2 | Not yet collected | ASSUMPTION | FR-10, FR-11 |
-| H7 | Requirements are written in Russian and English; Kazakh less often | Q2 | Not yet collected | ASSUMPTION | NFR-LANG-01, NFR-LANG-02 |
-| H8 | Test design from requirements is among the most painful or tedious parts of QA work (respondents name it without prompting) | Q1, Q5 | Not yet collected; open question, may be refuted | ASSUMPTION | Project focus; if refuted, re-scope with the supervisor |
+| H1 | Test writing takes 30–40% of QA time | Part | Part | Yes | PARTIAL. No respondent measured the percentage of overall QA time. |
+| H2 | Missed scenarios surface late | Yes | Yes | Yes | VERIFIED in this sample. The interviews describe gaps, without measuring their frequency. |
+| H3 | Organisations restrict external AI use | Yes | Part | Yes | PARTIAL. P2 uses external tools with exclusions and reports no formal policy. |
+| H4 | Incomplete or vague requirements hinder test design | Yes | Part | Yes | PARTIAL. P2 describes changing requirements. Model accuracy still needs testing. |
+| H5 | AI drafts require human checks | Yes | Yes | Yes | VERIFIED for the need to check outputs. The preference for a particular traceability UI remains untested. |
+| H6 | Users need spreadsheet and test tool export | — | — | Yes | PARTIAL. P3 uses TestRail. No one confirms a preferred spreadsheet format. |
+| H7 | RU and EN requirements are common, KK less so | — | — | Part | PARTIAL. P3 reports RU. Relative language use is unknown. |
+| H8 | Writing cases is a leading pain point | No | No | Yes | MIXED. P1 and P2 refute it in their settings. Review the scope with the supervisor. |
 
 ## 2.4 Synthesis of Findings
 
-To be completed after the interviews. Each finding will name the interviews that support it, its type (VERIFIED / PARTIAL / REFUTED) and the resulting change in the requirements specification (Section 6, column "Source").
+*Table 2.3 – Implications for requirements and evaluation*
 
-*Table 2.3 – Synthesis of interview findings (template)*
-
-| Finding | Supported by | Type | Consequence for requirements |
+| Finding | Evidence | Implication | How to check |
 |---|---|---|---|
-| To be filled after the interviews | — | — | — |
+| Gaps can survive review and reach customers | H2, P1–P3 | FR-06 and FR-09 link cases to requirements and expose uncovered items. | Include an uncovered requirement in the demo. Verify coverage before and after rejection. |
+| Reviewers need to check model claims | H5, P1–P3 | FR-08 keeps accept, edit, reject and regenerate decisions. | Ask reviewers to catch a step that introduces an unsupported feature. |
+| Confidential documents can preclude cloud processing | H3, P1 and P3, qualified by P2 | C-01 and NFR-PRIV-01 keep production inference local. | Record outbound connections during SEC-3. |
+| Missing details and later changes cause different problems | H4, P1–P3 | FR-04 flags vague input. P-17 proposes flagging existing cases after an edit. | Score flags on labelled inputs. Decide separately whether change tracking enters scope. |
+| Effort varies by task | H1 and H8, P1–P3 | Retain coverage and review as primary motivations. Avoid promising a fixed time saving. | Compare time to an accepted suite against B0, including corrections. |
+| Export preferences and language demand remain uncertain | H6 and H7, P3 | Keep formats and languages as project targets in FR-10/11 and NFR-LANG. | Ask P4 and P5 about a recent export and the source language of an actual document. |
+
+**Scope question for the supervisor.** Should the evaluation prioritise finding missed scenarios and the effort of checking a draft over drafting time alone? Keep the registered measures in [Section 9](../09-verification-evaluation-plan.md) until the decision is recorded. The sample does not support a universal claim about the biggest QA cost.
 
 ## Materials
 
 - [Interview guide (EN)](interview-guide.md) · [Гайд интервью (RU)](interview-guide-ru.md)
 - [Notes template](interview-notes-template.md) · [Consent text](consent-form.md)
-- Anonymised notes: `notes/P1.md` … `notes/P5.md` (chat logs and raw notes stay outside Git)
+- Anonymised records for [P1](notes/P1.md), [P2](notes/P2.md) and [P3](notes/P3.md). P4 and P5 remain unscheduled. Chat logs and raw notes stay outside Git.
