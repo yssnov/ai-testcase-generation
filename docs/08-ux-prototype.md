@@ -2,6 +2,8 @@
 
 The four key scenarios were first sketched as low-fidelity HTML wireframes (prototype/wireframes) and then built as a clickable prototype in Figma (owner: Kaisar Yessenov): https://www.figma.com/design/m2NAfVfFTXCA4SMN7yZp5F. In presentation mode the main buttons and the sidebar navigate between the screens W1 → W2 → W3 → W4. The screens are assembled from local components (Button, Badge, NavItem, Checkbox, Radio, Sidebar, Topbar), which will map to the Next.js components of the frontend.
 
+**Illustrative data.** The screenshots and wireframes are design artefacts. Model labels, latency, case counts and coverage are examples. The January demo uses a separate [acceptance script](../tests/demo-acceptance.md). Historical image exports may differ from the editable wireframes.
+
 ## 8.1 Core Screens (Owner: Kaisar Yessenov)
 
 *Table 8.1 – Key user scenarios*
@@ -43,21 +45,21 @@ The four key scenarios were first sketched as low-fidelity HTML wireframes (prot
 
 ## 8.3 Interaction with External Systems: API and Data Examples
 
-API (draft): POST /api/v1/documents/{id}/generate → 202 Accepted {"job_id": "…"}; progress via GET /api/v1/jobs/{id}/events (Server-Sent Events); review via PATCH /api/v1/test-cases/{id}; export via GET /api/v1/documents/{id}/export?format=csv|xlsx|feature|json. The full OpenAPI specification is generated from the backend code.
+API (draft): POST /api/v1/documents/{id}/generate → 202 Accepted {"job_id": "…"}; progress via GET /api/v1/jobs/{id}/events (Server-Sent Events); review via PATCH /api/v1/test-cases/{id}; export via GET /api/v1/documents/{id}/export?format=csv|xlsx|feature|json. Generate the full OpenAPI specification once the backend exists. The examples below are fixtures for a proposed contract.
 
 Input to the AI pipeline (one requirement, passed as data):
 
 ```json
 {
   "requirements": [
-    {"id": "REQ-012", "text": "The system shall lock an account after 5 failed logins within 10 minutes."}
+    {"id": "REQ-012", "text": "The system shall lock an account after five failed login attempts within ten minutes."}
   ],
   "techniques": ["boundary_value", "state_transition", "negative"],
-  "max_cases_per_requirement": 5
+  "max_cases_per_requirement": 6
 }
 ```
 
-Expected output, validated against a JSON schema; every case cites an existing requirement ID:
+Controlled example for future schema validation and the [D4 review exercise](../tests/demo-acceptance.md). The two drafts use the first [synthetic requirement](../tests/demo-requirements.txt). The second draft overlaps the first so a reviewer can reject it as redundant. The example assumes a fresh account with no prior failures and no other lockout rules. The requirement specifies no error text.
 
 ```json
 {
@@ -66,29 +68,41 @@ Expected output, validated against a JSON schema; every case cites an existing r
     "requirement_ids": ["REQ-012"],
     "technique": "boundary_value",
     "priority": "P1",
-    "preconditions": ["Active account exists"],
+    "preconditions": ["Active account with no prior failed attempts"],
     "steps": [
       {"action": "Enter a wrong password 4 times within 10 minutes",
-       "expected": "Error shown each time; account active"},
+       "expected": "The account remains unlocked"},
       {"action": "Enter a wrong password a 5th time within the same 10 minutes",
-       "expected": "Account is locked and a lock message is shown"}
+       "expected": "The account is locked"}
     ],
     "test_data": {"failed_attempts": "5", "window_minutes": "10"},
-    "rationale": "Upper boundary of the allowed failed attempts"
+    "rationale": "The fifth failure reaches the lock threshold"
+  }, {
+    "title": "Account remains unlocked after four failed logins",
+    "requirement_ids": ["REQ-012"],
+    "technique": "boundary_value",
+    "priority": "P1",
+    "preconditions": ["Active account with no prior failed attempts"],
+    "steps": [
+      {"action": "Enter a wrong password 4 times within 10 minutes",
+       "expected": "The account remains unlocked"}
+    ],
+    "test_data": {"failed_attempts": "4", "window_minutes": "10"},
+    "rationale": "One failure below the lock threshold"
   }]
 }
 ```
 
-Export example (Gherkin):
+Gherkin example after the reviewer edits the first title as in D4, accepts that case and rejects the second:
 
 ```gherkin
 Feature: Account lock (REQ-012)
-  Scenario: Account is locked on the 5th failed login within 10 minutes
-    Given an active account
+  Scenario: Account is locked on the 5th failed login within 10 minutes (reviewed)
+    Given an active account with no prior failed attempts
     When the user enters a wrong password 4 times within 10 minutes
     Then the account is still active
     When the user enters a wrong password a 5th time within the same 10 minutes
-    Then the account is locked and a lock message is shown
+    Then the account is locked
 ```
 
 ## 8.4 Prototype Test with Users (Planned)
