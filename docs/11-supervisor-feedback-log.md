@@ -8,7 +8,7 @@
 | Team (approved roles, entry 6) | Nuraly Abat — Role A (AI pipeline & evaluation) · Sultan Muratbek — Role B (backend, data & DevOps) · Kaisar Yessenov — Role C (frontend, UX & QA) |
 | Repository | https://github.com/yssnov/ai-testcase-generation |
 | Log owner | Kaisar Yessenov (DIP-10, see [10.1](10-project-management.md)); each member updates the status of their own items |
-| Last update | 24 Oct 2026: statuses checked against `main` at [`b34d00b`](https://github.com/yssnov/ai-testcase-generation/commit/b34d00b0d892aac201e550dbf8c33241054de9db) (PR #20); tag `pre-defense-1` is on [`0bb12f1`](https://github.com/yssnov/ai-testcase-generation/commit/0bb12f13e44807ff8c48bc4191bab6bf2bb05e79) |
+| Last update | 28 Dec 2026. [December follow-up](#114-december-follow-up) compares the October log with [92b4318](https://github.com/yssnov/ai-testcase-generation/commit/92b4318b53a279fe2ae3262acaf484cdf93209a3) and identifies proposed changes for review. |
 
 **Rules.** One row per comment or decision. Each row names the version reviewed (commit or PR) and, once fixed, the commit or PR that fixed it. If the team disagrees with a comment, it writes its reasoning in 11.3 and the supervisor records the final decision there. Comments may also be left as PR review comments; the PR is then linked here. Status: **Open** → **Fixed** (PR merged) → **Done** (supervisor has checked the fix). **Closed — not traceable** is used only for entry 3.
 
@@ -24,6 +24,7 @@
 | 6 | before 21 Oct 2026 (exact date not recorded) | Team roles | **Decision:** the supervisor approved the change of roles to Nuraly — A (AI pipeline & evaluation), Sultan — B (backend, data & DevOps), Kaisar — C (frontend, UX & QA). | README, docs/README, 01, 06, 07 and 10 use the new roles. Still to do: update the per-student justification documents («Обоснование») and the consolidated team justification so that they show the same assignment. | [`7c56210`](https://github.com/yssnov/ai-testcase-generation/commit/7c562101e2336d439964e5723b04ed6d6b05e59e) (PR [#2](https://github.com/yssnov/ai-testcase-generation/pull/2)), [`ea92e84`](https://github.com/yssnov/ai-testcase-generation/commit/ea92e84fc00ffba0fe61545cb09c72bd90e83720) (PR [#16](https://github.com/yssnov/ai-testcase-generation/pull/16)) | Open (justification documents) |
 | 7 | 22 Oct 2026 | Review #2: full pre-defense-1 package — report sections 1–9, `main` at [`feb27c3`](https://github.com/yssnov/ai-testcase-generation/commit/feb27c368bc3bdec37697121c1f0e7a8d398f26d) (14 merged PRs), Notion board, Figma prototype | Reviewed in a meeting; no comments. **Package approved for pre-defense-1.** | Remaining work before 24 Oct planned in Notion; the supervisor's pre-tag check (entry 8) lists what must be true in the tagged version. | — | Done |
 | 8 | 23 Oct 2026 | Pre-tag check: `main` at [`0bb12f1`](https://github.com/yssnov/ai-testcase-generation/commit/0bb12f13e44807ff8c48bc4191bab6bf2bb05e79) and branch `feature/DIP-15-interview-p2` | Written check of the repository before the `pre-defense-1` tag. It does not withdraw the approval of 22 Oct. 17 items (11.2): each is either fixed before the tag or listed as a known limitation in the README submission table. | Items assigned to owners in 11.2. | see 11.2 | Open |
+| 9 | Recorded 28 Dec 2026, message date unspecified | PD2 planning | Demonstrate a working flow and local model. Provide tests, metrics, individual contributions, documentation, references and AI disclosure. Send one team update before 16 January. | [January checkpoints](10-project-management.md#january-delivery-checkpoints) | Pending | Open |
 
 > Correction to the previous version of this log (PR #16): entry 7 named `1c03c10` as the version reviewed on 22 Oct. That commit was created on 23 Oct at 14:32, after the review. On 22 Oct, `main` was at `feb27c3`.
 
@@ -69,4 +70,30 @@
 |---|---|---|
 | — | — | — |
 
-Comments from the pre-defense-1 committee will be added to 11.1 as new rows, each fixed in its own pull request.
+No separate committee minutes were available in the repository at the December review. Add any confirmed comments with their original dates.
+
+## 11.4 December follow-up
+
+**Status on 1 January 2027.** The earlier tables preserve the October assessment. “Draft” means a change awaiting review and merge. “Merged” records a repository update. The team still needs supervisor verification before closing an observation. The December targets below have passed. The January dates are proposed follow-up targets.
+
+[PR #24](https://github.com/yssnov/ai-testcase-generation/pull/24) merged on 31 December. [PR #25](https://github.com/yssnov/ai-testcase-generation/pull/25) merged on 1 January. Each received an approving review on the final revision.
+
+| ID | Status and evidence | Next action | Owner | Target |
+|---|---|---|---|---|
+| P-01 | Draft. [#22](https://github.com/yssnov/ai-testcase-generation/pull/22) supplied interview dates. The 24 codes in [Section 2](02-relevance-evidence/README.md) match the three notes. | Discuss H8 and the evaluation scope with the supervisor. | Kaisar, all interviewers | 30 Dec |
+| P-02 | Partial. PRs #24 and #25 have approvals. The 1 January check found one required approval and mandatory conversation resolution on main. | Review administrator enforcement and stale approval dismissal against CONTRIBUTING.md. | Kaisar | 30 Dec |
+| P-03 | Section 10 merged in #24. The Section 2 draft distinguishes interviewers from PR authors. | Reconcile board assignments and actual contributions. | Nuraly, Kaisar | 30 Dec |
+| P-04 | Merged in #24. Section 10 separates targets, decisions and merge dates. | Verify dates against the tracker. | Nuraly | 30 Dec |
+| P-05 | Fixed via [#21](https://github.com/yssnov/ai-testcase-generation/pull/21). | Request supervisor confirmation of the revised October log. | Kaisar | 15 Jan |
+| P-06 | [Kaisar accepted FR-10, FR-11 and QA coordination](https://github.com/yssnov/ai-testcase-generation/pull/25#pullrequestreview-6575297876). DIP-41 aligns Sections 6, 7 and 10. | Update the board and confirm task assignments. | Sultan, Kaisar | 30 Dec |
+| P-07 | Merged in #24. Section 1 uses the repository and Notion links from README. | Verify board access from a reader account. | Nuraly | 30 Dec |
+| P-08 | Merged in #25. Sections 5 and 7 refer to Table 7.2. | Check component IDs against the implementation. | Sultan | 20 Jan |
+| P-09 | Draft. README lists both historical snapshots and their limits. | Verify access. Leave both tags unchanged. | Kaisar | 30 Dec |
+| P-10 | Merged in #24. Section 3 uses the issue year for L2 and family names for L26. | Verify with the published articles. | Nuraly | 9 Jan |
+| P-11 | Open. Four ADRs remain proposed. | Review decisions, pin actual versions and date acceptance. | Sultan, Nuraly | 9 Jan |
+| P-12 | Open. Section 8.4 is a blank study form. | Record three independent user sessions and changes. | Kaisar | 20 Jan |
+| P-13 | Open. No reference hardware or recorded inference run. | Capture model revision, hardware, memory, throughput and sample output. | Sultan, Nuraly | 9 Jan |
+| P-14 | The DIP-39, DIP-40 and DIP-41 feature commits use university addresses. Historical commits are unchanged. | Confirm account attribution on GitHub before each PR. | All | Each PR |
+| P-15 | Design merged in #25. [ADR-0004](adr/0004-job-processing.md) describes leases and stale attempts. | Run recovery tests when the worker exists and retain the results. | Sultan, Nuraly | 20 Jan |
+| P-16 | Partial draft. Sections 3, 4 and 6 update publication metadata, product sources and NFR provenance. | Record outstanding vendor checks, institutional RU/KK database search and personal source verification. | All | 20 Jan |
+| P-17 | Decision pending. [Section 6](06-requirements-specification.md) proposes re-review after edits. | Decide scope and coverage semantics with the team. | Kaisar, Nuraly | 9 Jan |

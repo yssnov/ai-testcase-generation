@@ -8,7 +8,7 @@ The proposed architecture has three layers. The owner labels match Figure 7.3.
 
 **1. Web UI (Next.js).** Kaisar Yessenov owns upload screens, real-time progress, review tables, the coverage matrix and export controls.
 
-**2. Backend API and database (FastAPI + PostgreSQL).** Sultan Muratbek owns authentication, document handling, job orchestration, authorisation, audit storage, metrics and export. [P-06](06-requirements-specification.md) proposes transferring the export endpoints and format adapters to Kaisar. Component 10 stays in FastAPI under either assignment.
+**2. Backend API and database (FastAPI + PostgreSQL).** Sultan Muratbek owns authentication, document handling, job orchestration, authorisation, audit storage and metrics. Under [P-06](06-requirements-specification.md), Kaisar Yessenov owns component 10, the FastAPI export endpoints and format adapters. These endpoints use the shared authorisation and persistence layers.
 
 **3. AI pipeline worker and LLM runtime (vLLM / Ollama): Nuraly Abat** — requirement quality assessment, RAG, schema-constrained generation, evaluation harness.
 

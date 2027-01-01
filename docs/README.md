@@ -1,6 +1,6 @@
 # Documentation index
 
-Mapped to the committee's 11 evaluation components for pre-defense-1 (24 October 2026).
+The eleven sections below began with the first pre-defense on 24 October 2026. For January, start with the [delivery checkpoints](10-project-management.md#january-delivery-checkpoints), [review register](11-supervisor-feedback-log.md#114-december-follow-up), [verification matrix](../tests/traceability.md) and [walkthrough](../tests/demo-acceptance.md).
 
 | # | Component | Document | Owner | Committee question it answers |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ Mapped to the committee's 11 evaluation components for pre-defense-1 (24 October
 | 8 | UX / prototype | [08-ux-prototype.md](08-ux-prototype.md) + [../prototype/](../prototype/) | Kaisar | Is it clear how users and external systems interact with the solution? |
 | 9 | Verification and evaluation plan | [09-verification-evaluation-plan.md](09-verification-evaluation-plan.md) | Nuraly (AI), Sultan (perf/security), Kaisar (tests/usability) | How will achieving the aim be demonstrated? |
 | 10 | Project management and risks | [10-project-management.md](10-project-management.md) | Nuraly | Are activities traceable; are next steps clear? |
-| 11 | Supervisor feedback | [11-supervisor-feedback-log.md](11-supervisor-feedback-log.md) | Kaisar (review #1), Sultan (review #2), all | Did the supervisor's review lead to real improvements? |
+| 11 | Supervisor feedback | [11-supervisor-feedback-log.md](11-supervisor-feedback-log.md) | Kaisar (owner), Sultan (October update), all | Did the supervisor's review lead to real improvements? |
 
 Legend used inside documents:
 
