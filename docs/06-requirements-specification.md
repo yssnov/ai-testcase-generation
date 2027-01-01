@@ -6,7 +6,7 @@ The [verification matrix](../tests/traceability.md) maps each requirement to a c
 
 **Draft clarifications.** The format-specific checks for FR-10, configurable login limit for NFR-SEC-01 and reporting rule for NFR-LANG-01 need review before adoption.
 
-**P-06 awaits Kaisar's review.** Sultan currently owns FR-10 and FR-11. The proposal transfers export endpoints and format adapters to Kaisar, who would also coordinate the NFR-MAINT-01 test gates. Sultan retains shared authorisation, persistence and audit infrastructure. Each contributor supplies tests for their own changes. Record the decision in Notion after review.
+**P-06 ownership.** [Kaisar accepted the handover in PR #25](https://github.com/yssnov/ai-testcase-generation/pull/25#pullrequestreview-6575297876). He takes responsibility for the export endpoints and format adapters (FR-10 and FR-11) and coordinates the NFR-MAINT-01 test gates. Sultan retains shared authorisation, persistence and audit infrastructure. Each contributor supplies tests for their own changes. The Notion update is pending.
 
 ## 6.1 Actors
 
@@ -35,8 +35,8 @@ The [verification matrix](../tests/traceability.md) maps each requirement to a c
 | FR-07 | Verifier flags likely duplicates and cases not grounded in the requirement text | S | Duplicate-flag precision ≥ 80 % on a labelled sample; flags visible in review | L9, L22 | Nuraly Abat |
 | FR-08 | Reviewer accepts, edits, rejects or regenerates each case; bulk actions; every decision is logged | M | All four actions pass e2e tests; an audit-log row is created for each status change (trigger test) | H5, L7 | Kaisar Yessenov (UI), Sultan Muratbek (audit) |
 | FR-09 | Traceability matrix (requirement × cases) and coverage % per document | M | The SQL view counts distinct requirements with ≥ 1 pending or accepted case divided by all requirements. One pending and one accepted case on different IDs in a two-requirement fixture give 100% UI coverage and 50% accepted coverage (§9.5). | H2, L14 | Kaisar Yessenov |
-| FR-10 | Export of accepted cases to CSV, XLSX, Gherkin (.feature) and JSON | M | Export only accepted cases. CSV and XLSX open in a spreadsheet, Gherkin and JSON parse successfully, and round-trip tests preserve the mapped fields. | H6, L10 | Sultan Muratbek → Kaisar Yessenov (proposed) |
-| FR-11 | Export in Jira/Xray, TestRail and Qase import formats | C | Import a sample into each supported tool and capture evidence of all three successful imports. | H6, E1–E3 | Sultan Muratbek → Kaisar Yessenov (proposed) |
+| FR-10 | Export of accepted cases to CSV, XLSX, Gherkin (.feature) and JSON | M | Export only accepted cases. CSV and XLSX open in a spreadsheet, Gherkin and JSON parse successfully, and round-trip tests preserve the mapped fields. | H6, L10 | Kaisar Yessenov |
+| FR-11 | Export in Jira/Xray, TestRail and Qase import formats | C | Import a sample into each supported tool and capture evidence of all three successful imports. | H6, E1–E3 | Kaisar Yessenov |
 | FR-12 | Generation uses context retrieved from the same project (glossary, related requirements) | S | Retrieve zero items from other projects in a two-project fixture. Report coverage and correctness for P1 and P2 on identical inputs (§9.4). | L7, L15, L25 | Nuraly Abat |
 | FR-13 | Administrator selects the active model and sees job history (model, prompt version, tokens, latency, status) | M | Switching the model changes it in new jobs; job history lists the required fields | Section 9 | Sultan Muratbek |
 | FR-14 | Evaluation harness runs a dataset with gold cases against a model/prompt configuration and writes a metrics report | M | One command produces a CSV/JSON report with the metrics of Section 9.5 | L6, Section 9 | Nuraly Abat |
@@ -69,7 +69,7 @@ The Source column gives the design constraint, motivating requirement or evaluat
 | NFR-USAB-02 | Accessibility | S | WCAG 2.2 AA basics; Lighthouse accessibility ≥ 90 on core screens | §8.2 | Kaisar Yessenov |
 | NFR-LANG-01 | Requirement languages | M | EN and RU documents processed and evaluated; report KK results with sample size and case IDs on a separate non-empty set. If unavailable, mark this criterion unmet | H7, §9.3 | Nuraly Abat |
 | NFR-LANG-02 | UI languages | S | UI in EN, RU, KK; no hard-coded strings (lint check) | H7, §8.2 | Kaisar Yessenov |
-| NFR-MAINT-01 | Test quality gates | M | All tests pass before merge and line coverage of domain/service code is ≥ 95 % (CI report) | §9.2 Unit | All contributors, Kaisar Yessenov (proposed QA coordinator) |
+| NFR-MAINT-01 | Test quality gates | M | All tests pass before merge and line coverage of domain/service code is ≥ 95 % (CI report) | §9.2 Unit | All contributors, Kaisar Yessenov (QA coordinator) |
 | NFR-MAINT-02 | Replaceable components | M | API documented in OpenAPI; LLM runtime and model changed by configuration only (contract tests on 2 runtimes) | ADR-0002, §9.2 Contract | Nuraly Abat |
 | NFR-OPS-01 | Operability | M | Deployment with one command; health endpoints; monitoring dashboard; nightly encrypted backups | §9.7 REL-2, ADR-0001 | Sultan Muratbek |
 

@@ -1,5 +1,5 @@
 @startuml 03-component
-' Component diagram (proposed DIP-40 design).
+' Component diagram (proposed design with P-06 ownership).
 ' Owners: A = Nuraly Abat (AI pipeline & evaluation), B = Sultan Muratbek (backend, data, DevOps), C = Kaisar Yessenov (frontend, UX, QA)
 ' Numbers 1-13 match Table 7.2.
 skinparam componentStyle rectangle
@@ -24,7 +24,7 @@ package "Application server (Docker Compose)" {
     [5 Requirements &\nQuality gate (A + B)] as REQ
     [6 Generation API & Jobs (B)\nenqueue · progress · cancel\nrecover expired leases] as JOBS
     [9 Review &\nAudit log (C + B)] as REV
-    [10 Export API (B)\nCSV · XLSX · Gherkin · JSON\nProposed owner under P-06: C] as EXP
+    [10 Export API (C)\nCSV · XLSX · Gherkin · JSON\nTool adapters (FR-11)] as EXP
     [11 Admin &\nMetrics (B)] as ADM
   }
   package "Worker" as WK {
