@@ -15,7 +15,7 @@ Six technical decisions were compared, each with three alternatives. Every crite
 | Runs quantised models on a 12–24 GB consumer GPU (budget C-02) | ++ | + | ++ (also CPU) |
 | Decision | Development and experiments | Production and load tests | Fallback for a CPU-only demo |
 
-**Decision.** vLLM is selected for production because PagedAttention and continuous batching maximise throughput on limited GPU resources [L16]. Ollama is kept for local development and rapid experiments. A single LLMProvider interface (module 8) allows switching runtimes by configuration; Ollama vs vLLM throughput and latency are reported in the experiment.
+**Decision.** vLLM is selected for production because PagedAttention and continuous batching maximise throughput on limited GPU resources [L16]. Ollama is kept for local development and rapid experiments. A single LLMProvider interface ([Table 7.2, component 8](07-architecture.md#74-component-diagram-draft)) allows switching runtimes by configuration; Ollama vs vLLM throughput and latency are reported in the experiment.
 
 ## 5.2 D2. Backend Platform (Owner: Sultan Muratbek)
 
@@ -52,13 +52,13 @@ Six technical decisions were compared, each with three alternatives. Every crite
 
 | Criterion (requirement) | REST + Postgres job queue + SSE | REST + Redis/Celery + WebSocket | Synchronous REST call |
 |---|---|---|---|
-| No lost jobs if a worker crashes (NFR-REL-01) | ++ (row lock, retry) | + (depends on broker settings) | − |
+| No lost jobs if a worker crashes (NFR-REL-01) | ++ (leased claims, bounded retry, atomic publication) | + (depends on broker settings) | − |
 | Live progress in the UI (FR-05) | + (SSE, one-way) | ++ (two-way) | − |
 | Extra infrastructure (C-02) | ++ (none) | − (Redis + Celery) | ++ |
 | Request time-outs under load (NFR-PERF-01) | ++ | ++ | − (requests last minutes) |
-| Decision | Chosen | Alternative if throughput requires | Rejected |
+| Decision | Proposed in ADR-0004 | Alternative if throughput requires | Rejected |
 
-**Decision.** A PostgreSQL-backed job queue (SELECT … FOR UPDATE SKIP LOCKED for safe concurrent dequeuing) combined with Server-Sent Events for real-time progress. No additional broker is needed, and a crashed job is retried automatically.
+**Proposed decision.** Claim a job in a short PostgreSQL transaction with `FOR UPDATE SKIP LOCKED`. Give the worker a time-limited lease and stream progress through Server-Sent Events. A recovery process requeues expired jobs subject to an attempt limit. Only the current lease holder may publish results. [ADR-0004](adr/0004-job-processing.md) defines how to test crash recovery.
 
 ## 5.5 D5. Frontend Framework (Owner: Kaisar Yessenov)
 
@@ -86,6 +86,6 @@ Six technical decisions were compared, each with three alternatives. Every crite
 | Latency and VRAM on the target GPU (NFR-PERF-03) | To be measured | To be measured | To be measured |
 | Licence (prefer Apache-2.0 / MIT) | Recorded per model | Recorded per model | Recorded per model |
 
-**Decision.** The model is chosen by measurement, not now: after benchmark round 1 (December 2026). Embedding model candidate: BGE-M3 (multilingual). Section 3 shows that model size matters for this task (L25), so 3–4 models of different sizes are compared.
+**Model choice pending.** The first benchmark was scheduled for December 2026. No comparative run has been recorded. Compare three or four models across sizes (L25) before selecting one. BGE-M3 is a candidate for multilingual embeddings.
 
 Detailed decision records: [ADR-0001](adr/0001-architecture-style.md), [ADR-0002](adr/0002-local-llm-serving.md), [ADR-0003](adr/0003-data-storage.md), [ADR-0004](adr/0004-job-processing.md).
